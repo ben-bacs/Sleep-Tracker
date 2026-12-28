@@ -1,69 +1,54 @@
-# 🌙 AutoRest — AutoSleep-Inspired Sleep Tracker (PWA)
+# AutoRest · Sleep Tracker
 
-> A client-side, 100% private, zero-server-cost **Sleep Tracking & Sleep Debt Analytics Web App (PWA)** deployable for free on **GitHub Pages**.  
-> Faithfully recreates the iconic Apple Health / AutoSleep dark OLED dashboard UI with multi-user support, sleep debt science, and procedural audio synthesis.
+Log your sleep, compare nights, and see how far you are from your sleep goal over the last 14 days. AutoRest runs in your browser and keeps your logs on your device.
 
-[![Deploy to GitHub Pages](https://github.com/actions/deploy-pages/actions/workflows/deploy.yml/badge.svg)](https://github.com)
+**[Open AutoRest](https://ben-bacs.github.io/Sleep-Tracker/)** · [Run locally](#run-locally) · [How the scores work](./DOCUMENTATION.md)
 
----
+<p align="center">
+  <img src="./demo.gif" width="360" alt="AutoRest switches from a 6 h 9 min night to a 7 h 12 min night, then opens History to show the 14-day averages and four-week sleep rating heatmap.">
+  <br>
+  <em>Comparing two nights and exploring History with sample data.</em>
+</p>
 
-## 🌟 Key Highlights
+## Try it with sample data
 
-- **Dark OLED Dashboard**: Deep slate containers (`#141923`), faint ambient mechanical gears watermark, and mobile-optimized responsiveness.
-- **Sleep Session Hypnogram**: Multi-stage vertical bars (`AWAKE` green, `LIGHT` sky blue, `STILL` cyan, `DEEP` downward purple bars) overlaid with crimson resting heart rate trendline (`❤️ 64` bpm) and live hover/touch tooltips.
-- **Concentric Activity Rings**: Dual and triple animated SVG rings tracking sleep duration, quality, efficiency, and sleep debt balance.
-- **Deep Sleep Science Engine**:
-  - 14-Day Rolling Sleep Debt ("Sleep Bank %") with surplus credits.
-  - 0–100 Composite Sleep Rating.
-  - Daily Physiological Readiness Recovery score.
-  - 90-Minute Ultradian Sleep Cycle calculator.
-- **Sleep Clock & Procedural Audio Synthesizer**: Built-in Pink Noise, Brown Noise, Rain, and Ocean Wave generators synthesized directly via Web Audio API (0 network audio files).
-- **Multi-User Profile System**: Switch between user profiles with independent goals, sleep logs, and isolated local storage.
-- **Date Manipulation & History**: Direct calendar picker to navigate and log any historical date, 4-week calendar score heatmap, and lifestyle habit correlations (Caffeine, Alcohol, Reading, etc.).
-- **100% Private & Local-First**: Zero cloud dependencies, offline PWA support, 1-click JSON backup/restore, and CSV export.
+1. In **Today**, use the arrows to compare sleep stages, time asleep, and sleep ratings across nights.
+2. Open **History** and switch between 7, 14, and 30 days to see how your averages change.
+3. To start your own log, create a profile from the profile menu, set your sleep goal, and open **Day/Edit**.
 
----
+## What you can track
 
-## 📖 Documentation
+- **Sleep Bank** compares sleep duration with your goal over a rolling 14-day window. Longer nights can offset shorter ones.
+- **History** shows a four-week rating heatmap and helps you explore how habits like reading or drinking caffeine relate to your sleep.
+- **Clock** plays rain, ocean waves, pink noise, and brown noise generated in the browser.
 
-For full architectural details, mathematical formulas, and feature breakdowns, see **[DOCUMENTATION.md](./DOCUMENTATION.md)**.
+Sleep ratings and readiness scores are estimates. See the [calculation details](./DOCUMENTATION.md) for the assumptions behind them.
 
----
+## Keep a backup
 
-## 🚀 Quick Start
+Each profile has separate logs and settings in browser storage. Clearing site data can erase them. Use **Settings** to export a JSON backup before switching browsers or devices. You can restore it later or export a CSV for analysis.
 
-### 1. Local Development
+Reloading the sample dataset replaces the active profile’s logs. Use a separate profile to experiment.
+
+## Run locally
+
+Install Node.js and npm, then run the following commands.
 
 ```bash
-# Clone the repository
 git clone https://github.com/ben-bacs/Sleep-Tracker.git
 cd Sleep-Tracker
-
-# Install dependencies
-npm install
-
-# Start development server
+npm ci
 npm run dev
-
-# Build production bundle
-npm run build
 ```
 
----
+Open the local URL printed by Vite. Run `npm run build` to create a production build in `dist/`.
 
-### 2. Free GitHub Pages Deployment
+## Deploy to GitHub Pages
 
-1. Push your repository to GitHub:
-   ```bash
-   git push -u origin main
-   ```
-2. In your repository on GitHub:
-   - Go to **Settings** > **Pages**.
-   - Under **Build and deployment** > **Source**, select **GitHub Actions**.
-3. GitHub Actions will automatically build and publish your app at:
-   `https://<YOUR_GITHUB_USERNAME>.github.io/Sleep-Tracker/`
+[![Deploy to GitHub Pages](https://github.com/ben-bacs/Sleep-Tracker/actions/workflows/deploy.yml/badge.svg)](https://github.com/ben-bacs/Sleep-Tracker/actions/workflows/deploy.yml)
 
----
+In **Settings → Pages**, choose **GitHub Actions** as the deployment source. The [workflow](./.github/workflows/deploy.yml) builds the app on pushes to `main` and on pull requests.
 
-## 📄 License
-Open-source under the MIT License.
+## License
+
+MIT
